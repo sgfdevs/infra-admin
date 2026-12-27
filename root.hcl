@@ -19,6 +19,7 @@ remote_state {
     region         = "us-east-2"
     dynamodb_table = "sgfdevs-infra-tflock"
     encrypt        = true
+    use_lockfile   = true
   }
 }
 
