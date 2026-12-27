@@ -18,7 +18,7 @@ A plan against it could propose deleting them.
 The GitHub unit declares imports for both new repositories. Review the proposed
 repository settings and team permissions before adoption. The existing private
 `infra-iam` repository remains separate. The root `.envrc` selects OpenTofu
-and does not load credentials.
+and loads the GitHub App private key from SSM for local use.
 
 ## Validate from the repository root
 
