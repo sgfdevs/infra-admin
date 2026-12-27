@@ -13,6 +13,12 @@ locals {
   }
 
   infrastructure_repositories = {
+    infra-admin = {
+      description = "Springfield Devs AWS, GCP and GitHub administration with OpenTofu and Terragrunt"
+    }
+    infra-environments = {
+      description = "Springfield Devs infrastructure and service configuration with OpenTofu, Terragrunt and Ansible"
+    }
     infra-app-config = {
       required_check = "Terraform checks"
     }
@@ -60,7 +66,7 @@ module "infrastructure_repository" {
   topics           = ["infra"]
   allow_auto_merge = try(each.value.allow_auto_merge, true)
   enable_ruleset   = try(each.value.enable_ruleset, true)
-  required_checks = [{
+  required_checks = !can(each.value.required_check) ? [] : [{
     context        = each.value.required_check
     integration_id = local.github_actions_integration_id
   }]

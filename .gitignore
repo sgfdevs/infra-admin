@@ -1,0 +1,13 @@
+.envrc.local
+.env
+.env.*
+.direnv/
+.terraform/
+.terragrunt-cache/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+*.tfvars
+*.tfvars.json
+*.log
