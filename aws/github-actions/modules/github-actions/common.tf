@@ -113,16 +113,6 @@ resource "aws_iam_policy" "terraform_state_access" {
         Resource = "${var.state_bucket_arn}/$${aws:PrincipalTag/TerraformStateKey}"
       },
       {
-        Sid    = "ManageRepositoryStateLockfile"
-        Effect = "Allow"
-        Action = [
-          "s3:GetObject",
-          "s3:PutObject",
-          "s3:DeleteObject",
-        ]
-        Resource = "${var.state_bucket_arn}/$${aws:PrincipalTag/TerraformStateKey}.tflock"
-      },
-      {
         Sid      = "DescribeStateLockTable"
         Effect   = "Allow"
         Action   = "dynamodb:DescribeTable"
