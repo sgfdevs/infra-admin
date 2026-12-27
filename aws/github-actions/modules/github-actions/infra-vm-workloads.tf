@@ -1,6 +1,7 @@
 locals {
-  vm_workloads_parameter_reader_user_arn_pattern = "arn:aws:iam::${var.aws_account_id}:user/vm-workloads/sgfdevs/*"
-  vm_workloads_workload_role_arn_pattern         = "arn:aws:iam::${var.aws_account_id}:role/sgfdevs-k3s/*"
+  vm_workloads_parameter_arn                     = "arn:aws:ssm:${data.aws_region.current.region}:${var.aws_account_id}:parameter${var.workload_paths.vm_workloads_parameter_path}/*"
+  vm_workloads_parameter_reader_user_arn_pattern = "arn:aws:iam::${var.aws_account_id}:user${var.workload_paths.vm_workloads_policy_path}*"
+  vm_workloads_workload_role_arn_pattern         = "arn:aws:iam::${var.aws_account_id}:role${var.workload_paths.k3s_policy_path}*"
 }
 
 resource "aws_iam_role_policy" "github_actions_vm_workloads" {
@@ -109,7 +110,7 @@ resource "aws_iam_role_policy" "github_actions_vm_workloads" {
           "ssm:GetParameters",
           "ssm:ListTagsForResource",
         ]
-        Resource = var.vm_workloads_parameter_arn
+        Resource = local.vm_workloads_parameter_arn
       },
       {
         Sid      = "DescribeParameters"
@@ -146,7 +147,7 @@ resource "aws_iam_role_policy" "github_actions_vm_workloads" {
           "ssm:DeleteParameter",
           "ssm:PutParameter",
         ]
-        Resource = var.vm_workloads_parameter_arn
+        Resource = local.vm_workloads_parameter_arn
         Condition = {
           StringEquals = {
             "token.actions.githubusercontent.com:sub" = "$${aws:PrincipalTag/GitHubMainSubject}"

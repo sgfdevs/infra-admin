@@ -35,6 +35,6 @@ output "github_actions_inputs" {
     state_bucket_arn                                 = aws_s3_bucket.tfstate_state.arn
     state_bucket_name                                = aws_s3_bucket.tfstate_state.bucket
     state_lock_table_arn                             = aws_dynamodb_table.tflock_state.arn
-    vm_workloads_parameter_arn                       = "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.current.account_id}:parameter/vm-workloads/sgfdevs/infra-vm-workloads/*"
+    vm_workloads_parameter_arn                       = local.vm_workloads_parameter_arn
   }
 }

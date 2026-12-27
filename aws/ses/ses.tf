@@ -1,10 +1,3 @@
-locals {
-  ses_email_identities = toset([
-    "methodconf.com",
-    "sgf.dev",
-  ])
-}
-
 resource "aws_sesv2_account_vdm_attributes" "current" {
   vdm_enabled = "ENABLED"
 
@@ -38,7 +31,7 @@ resource "aws_sesv2_configuration_set" "transactional" {
 }
 
 resource "aws_sesv2_email_identity" "domain" {
-  for_each = local.ses_email_identities
+  for_each = toset(values(var.ses.email_identities))
 
   email_identity         = each.value
   configuration_set_name = aws_sesv2_configuration_set.transactional.configuration_set_name

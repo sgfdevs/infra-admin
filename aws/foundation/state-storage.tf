@@ -1,9 +1,9 @@
 resource "aws_s3_bucket" "tfstate_state" {
   region = var.aws_region
-  bucket = "sgfdevs-infra-tf-state"
+  bucket = var.foundation.state_bucket_name
 
   tags = {
-    Name        = "sgfdevs-infra-tf-state"
+    Name        = var.foundation.state_bucket_name
     Environment = "global"
     ManagedBy   = "OpenTofu"
   }
@@ -50,7 +50,7 @@ resource "aws_s3_bucket_ownership_controls" "tfstate_state" {
 
 resource "aws_dynamodb_table" "tflock_state" {
   region       = var.aws_region
-  name         = "sgfdevs-infra-tflock"
+  name         = var.foundation.state_lock_table_name
   billing_mode = "PAY_PER_REQUEST"
   hash_key     = "LockID"
 
@@ -60,7 +60,7 @@ resource "aws_dynamodb_table" "tflock_state" {
   }
 
   tags = {
-    Name        = "sgfdevs-infra-tflock"
+    Name        = var.foundation.state_lock_table_name
     Environment = "global"
     ManagedBy   = "OpenTofu"
   }

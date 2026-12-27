@@ -1,26 +1,14 @@
 data "aws_caller_identity" "current" {}
 
 locals {
-  application_ses_senders = {
-    methodconf = {
-      domain      = "methodconf.com"
-      path        = "methodconf"
-      policy_name = "MethodConfSESSender"
-    }
-    sgf_dev = {
-      domain      = "sgf.dev"
-      path        = "sgf-dev"
-      policy_name = "SgfDevSESSender"
-    }
-  }
   application_ses_policy_arns = {
-    for key, application in local.application_ses_senders :
+    for key, application in var.ses.application_ses_senders :
     key => "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/applications/${application.path}/${application.policy_name}"
   }
 }
 
 resource "aws_iam_policy" "application_ses_sender" {
-  for_each = local.application_ses_senders
+  for_each = var.ses.application_ses_senders
 
   name        = each.value.policy_name
   path        = "/applications/${each.value.path}/"

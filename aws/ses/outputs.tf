@@ -12,7 +12,7 @@ output "github_actions_inputs" {
   description = "Identifiers used by the GitHub Actions deployment roles."
   value = {
     application_ses_policy_arns = local.application_ses_policy_arns
-    application_ses_senders     = local.application_ses_senders
+    application_ses_senders     = { for key, sender in var.ses.application_ses_senders : key => sender }
     ses_identity_arns           = [for identity in aws_sesv2_email_identity.domain : identity.arn]
   }
 }
