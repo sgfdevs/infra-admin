@@ -1,0 +1,18 @@
+export TG_TF_PATH=tofu
+
+unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_SECURITY_TOKEN
+unset AWS_WEB_IDENTITY_TOKEN_FILE AWS_ROLE_ARN AWS_ROLE_SESSION_NAME
+export AWS_PROFILE="${SGFDEVS_AWS_PROFILE:-sgfdevs}"
+export AWS_DEFAULT_PROFILE="$AWS_PROFILE"
+export AWS_REGION=us-east-2
+export TF_VAR_aws_profile="$AWS_PROFILE"
+
+strict_env
+TF_VAR_google_access_token=$(gcloud auth application-default print-access-token)
+export TF_VAR_google_access_token
+env_vars_required TF_VAR_google_access_token
+
+TF_VAR_github_app_pem=$(aws ssm get-parameter --with-decryption --no-cli-pager \
+  --name /infra/sgfdevs/infra-gh/TF_VAR_github_app_pem --query Parameter.Value --output text)
+export TF_VAR_github_app_pem
+env_vars_required TF_VAR_github_app_pem
