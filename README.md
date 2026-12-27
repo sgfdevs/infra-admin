@@ -7,11 +7,13 @@ A plan against it could propose deleting them.
 
 | Unit | Scope | Source |
 | --- | --- | --- |
-| `aws/core` | State storage and locking, Identity Center, workload federation and boundaries | [infra-aws-core](https://github.com/sgfdevs/infra-aws-core) |
+| `aws/foundation` | State storage and locking, Identity Center, workload federation and boundaries | [infra-aws-core](https://github.com/sgfdevs/infra-aws-core) |
 | `aws/ses` | SES identities, delivery settings and sender policies | [infra-aws-core](https://github.com/sgfdevs/infra-aws-core) |
 | `aws/github-actions` | AWS OIDC and deployment permissions for existing repositories | [infra-aws-core](https://github.com/sgfdevs/infra-aws-core) |
 | `gcp/method-conf` | Google Cloud project, APIs, service account and release federation | [infra-gcp-core](https://github.com/sgfdevs/infra-gcp-core) |
 | `github` | Organization membership, teams, repositories and rulesets | [infra-gh](https://github.com/sgfdevs/infra-gh) |
+
+`gcp/foundation/` is reserved for shared Google Cloud resources. It has no state.
 
 The GitHub unit declares imports for both new repositories. Review the proposed
 repository settings and team permissions before adoption. The existing private

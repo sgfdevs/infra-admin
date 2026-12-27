@@ -10,8 +10,8 @@ locals {
   offline = contains(["init", "validate", "fmt", "providers"], get_terraform_command())
 }
 
-dependency "core" {
-  config_path  = "../core"
+dependency "foundation" {
+  config_path  = "../foundation"
   skip_outputs = local.offline
 }
 
@@ -21,6 +21,6 @@ dependency "ses" {
 }
 
 inputs = {
-  core = local.offline ? null : dependency.core.outputs.github_actions_inputs
-  ses  = local.offline ? null : dependency.ses.outputs.github_actions_inputs
+  foundation = local.offline ? null : dependency.foundation.outputs.github_actions_inputs
+  ses        = local.offline ? null : dependency.ses.outputs.github_actions_inputs
 }

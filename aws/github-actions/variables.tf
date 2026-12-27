@@ -2,8 +2,8 @@ variable "aws_region" {
   type = string
 }
 
-variable "core" {
-  description = "Deployment role inputs from aws/core."
+variable "foundation" {
+  description = "Deployment role inputs from aws/foundation."
   type = object({
     vm_workloads_parameter_reader_boundary_arn       = string
     aws_account_id                                   = string

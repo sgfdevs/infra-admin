@@ -2,7 +2,7 @@ terraform_binary = "tofu"
 
 locals {
   state_keys = {
-    "aws/core"           = "global/infra.tfstate"
+    "aws/foundation"     = "global/infra.tfstate"
     "aws/github-actions" = "admin/aws/github-actions/terraform.tfstate"
     "aws/ses"            = "admin/aws/ses/terraform.tfstate"
     "gcp/method-conf"    = "sgfdevs/infra-gcp-core/terraform.tfstate"
