@@ -16,7 +16,7 @@ resource "aws_iam_role_policy" "github_actions_app_config" {
           Sid      = "ReadDexOpenBaoClientSecret"
           Effect   = "Allow"
           Action   = "ssm:GetParameter"
-          Resource = "arn:aws:ssm:${data.aws_region.current.region}:${var.aws_account_id}:parameter/vm-workloads/sgfdevs/infra-vm-workloads/dex-openbao-client-secret"
+          Resource = "arn:aws:ssm:${data.aws_region.current.region}:${var.aws_account_id}:parameter${var.workload_paths.vm_workloads_parameter_path}/dex-openbao-client-secret"
         },
         {
           Sid      = "ReadApplicationSESConfigurationSets"

@@ -5,3 +5,7 @@ include "root" {
 include "aws" {
   path = find_in_parent_folders("aws.hcl")
 }
+
+include "foundation" {
+  path = find_in_parent_folders("foundation.hcl")
+}

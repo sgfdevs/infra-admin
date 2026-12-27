@@ -6,21 +6,10 @@ include "aws" {
   path = find_in_parent_folders("aws.hcl")
 }
 
-locals {
-  offline = contains(["init", "validate", "fmt", "providers"], get_terraform_command())
+include "foundation" {
+  path = find_in_parent_folders("foundation.hcl")
 }
 
-dependency "foundation" {
-  config_path  = "../foundation"
-  skip_outputs = local.offline
-}
-
-dependency "ses" {
-  config_path  = "../ses"
-  skip_outputs = local.offline
-}
-
-inputs = {
-  foundation = local.offline ? null : dependency.foundation.outputs.github_actions_inputs
-  ses        = local.offline ? null : dependency.ses.outputs.github_actions_inputs
+include "ses" {
+  path = find_in_parent_folders("ses.hcl")
 }

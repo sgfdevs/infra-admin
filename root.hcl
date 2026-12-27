@@ -1,6 +1,8 @@
 terraform_binary = "tofu"
 
 locals {
+  aws = read_terragrunt_config("${get_repo_root()}/aws/aws.hcl")
+
   state_keys = {
     "aws/foundation"     = "global/infra.tfstate"
     "aws/github-actions" = "admin/aws/github-actions/terraform.tfstate"
@@ -14,10 +16,10 @@ remote_state {
   backend = "s3"
 
   config = {
-    bucket         = "sgfdevs-infra-tf-state"
+    bucket         = local.aws.locals.state_bucket_name
     key            = local.state_keys[path_relative_to_include()]
-    region         = "us-east-2"
-    dynamodb_table = "sgfdevs-infra-tflock"
+    region         = local.aws.inputs.aws_region
+    dynamodb_table = local.aws.locals.state_lock_table_name
     encrypt        = true
   }
 }

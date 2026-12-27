@@ -9,6 +9,7 @@
 *.tfstate.*
 *.tfplan
 tfplan
+tfplan.*
 *.tfvars
 *.tfvars.json
 *.log
